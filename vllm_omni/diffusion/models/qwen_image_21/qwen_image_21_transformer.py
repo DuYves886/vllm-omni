@@ -39,7 +39,7 @@ from vllm_omni.diffusion.layers.exact_bf16_pointwise import residual, rotary, si
 from vllm_omni.diffusion.layers.exact_bf16_qk_norm_rope import qk_rotary
 from vllm_omni.diffusion.layers.exact_bf16_rope_musa import musa_qk_rotary, musa_rotary
 from vllm_omni.diffusion.models.qwen_image_21.decode_graph import QwenImage21DecodeGraphManager
-from vllm_omni.diffusion.models.qwen_image_21.npu_attention import QwenImage21SDPAImpl
+from vllm_omni.diffusion.models.qwen_image_21.npu_attention import CACHED_FIA, QwenImage21SDPAImpl, cached_fia_enabled
 from vllm_omni.diffusion.offloader.config import OffloadStrategy, resolve_offload_strategy
 
 if TYPE_CHECKING:
@@ -577,6 +577,12 @@ class QwenImage21Attention(nn.Module):
             num_kv_heads=self.num_kv_heads,
             impl_overrides={"SDPA": QwenImage21SDPAImpl} if quant_config is None else None,
         )
+        self._use_cached_fia = (
+            quant_config is None
+            and prefix_kv_cache_dtype is None
+            and cached_fia_enabled()
+            and isinstance(self.attn.attention, QwenImage21SDPAImpl)
+        )
         # Ring SP prefill (_ring_prefill) attends the replicated prefix rows locally: the same backend
         # selection, never sharded. No weights; built only when ring is active.
         self.prefix_attn = (
@@ -764,6 +770,8 @@ class QwenImage21Attention(nn.Module):
                 # empty joint query so only the target shard goes through the all-to-all.
                 if metadata is None:
                     metadata = AttentionMetadata()
+                    if self._use_cached_fia and cache_branch == "cond":
+                        metadata.extra[CACHED_FIA] = True
                 metadata.joint_query = query.new_zeros(batch_size, 0, self.num_heads, self.head_dim)
                 metadata.joint_key = cached_key
                 metadata.joint_value = cached_value

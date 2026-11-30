@@ -28,6 +28,24 @@ launches than the fused path; benchmark it separately when choosing a backend.
 Compiled execution, other attention backends, CPU, FP16, and ROCm retain the
 existing fused or activation-dtype rotary paths.
 
+### Qwen-Image-2.1 cached attention on Ascend
+
+To opt in to fused infer attention (FIA) for cached denoising steps on two
+Ascend NPUs, start the diffusion stage with:
+
+```bash
+vllm-omni serve Qwen/Qwen-Image-2.1 --omni --enforce-eager --dtype bfloat16 \
+  --num-gpus 2 --tensor-parallel-size 1 --ulysses-degree 2 --ulysses-mode strict \
+  --max-num-seqs 1 --diffusion-attention-backend TORCH_SDPA \
+  --stage-overrides '{"0":{"extras":{"qwen21_cached_fia":true}}}'
+```
+
+This option targets unmasked conditional calls with batch size one, an
+unquantized prefix cache and 16 local heads after the Ulysses exchange.
+The first step and other ineligible calls use the existing attention path.
+Changing the attention operator can change visible subjects at a fixed seed.
+Compare generated images as well as latency on your workload.
+
 ## `FLASH_ATTN`
 
 `FLASH_ATTN` uses the installed FlashAttention implementation. On Blackwell it
