@@ -1,0 +1,17 @@
+{
+  "width": 1024,
+  "height": 1024,
+  "raw_rgb_mae_0_255": 10.91726557413737,
+  "both_fully_transparent_pixel_pct": 0.0,
+  "raw_rgb_abs_error_in_both_fully_transparent_pct": 0.0,
+  "composited": {
+    "black": {
+      "rgb_mae_0_255": 10.917584419250488,
+      "pixels_with_any_rgb_change_pct": 80.12275695800781
+    },
+    "white": {
+      "rgb_mae_0_255": 10.916943550109863,
+      "pixels_with_any_rgb_change_pct": 80.12266159057617
+    }
+  }
+}
