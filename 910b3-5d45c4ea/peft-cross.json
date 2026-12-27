@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "errors": [],
+  "source_sha": "5d45c4eae7c82d83ea1d82bbcbf81d6e060899e4",
+  "checked_projections": 64,
+  "checked_rank_format_projection_combinations": 256,
+  "shard_rows": 6144
+}

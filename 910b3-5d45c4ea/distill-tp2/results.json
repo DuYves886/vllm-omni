@@ -1,0 +1,32 @@
+{
+  "source_sha": "5d45c4eae7c82d83ea1d82bbcbf81d6e060899e4",
+  "passed": true,
+  "errors": [],
+  "pixels": {
+    "comparison_mode": "RGBA",
+    "original_mode": "RGBA",
+    "max_abs": 0,
+    "mean_abs": 0.0,
+    "differing_channel_values": 0,
+    "total_channel_values": 1048576,
+    "differing_pixels": 0,
+    "total_pixels": 262144
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "packed_used_keys": 448,
+      "split_used_keys": 448,
+      "changed_gate": 32,
+      "changed_up": 32
+    },
+    {
+      "rank": 1,
+      "packed_used_keys": 448,
+      "split_used_keys": 448,
+      "changed_gate": 32,
+      "changed_up": 32
+    }
+  ],
+  "comparison_mode": "RGBA"
+}

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "source_sha": "5d45c4eae7c82d83ea1d82bbcbf81d6e060899e4",
+  "shards": [
+    {
+      "rank": 0,
+      "phase": "before",
+      "row_start": 0,
+      "row_stop": 6144,
+      "match": 64,
+      "total": 64,
+      "differing": []
+    },
+    {
+      "rank": 0,
+      "phase": "after",
+      "row_start": 0,
+      "row_stop": 6144,
+      "match": 64,
+      "total": 64,
+      "differing": []
+    },
+    {
+      "rank": 1,
+      "phase": "before",
+      "row_start": 6144,
+      "row_stop": 12288,
+      "match": 64,
+      "total": 64,
+      "differing": []
+    },
+    {
+      "rank": 1,
+      "phase": "after",
+      "row_start": 6144,
+      "row_stop": 12288,
+      "match": 64,
+      "total": 64,
+      "differing": []
+    }
+  ],
+  "errors": []
+}
